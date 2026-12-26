@@ -1,6 +1,6 @@
 # Gears.Data.Cosmos
 
-Azure Cosmos DB for NoSQL provider for Gears.Data, built on Microsoft's EF Core Cosmos
+Azure Cosmos DB for NoSQL provider for Gears.Framework, built on Microsoft's EF Core Cosmos
 provider.
 
 ## Install and configure
@@ -94,7 +94,7 @@ unless the database has shared throughput; serverless accounts ignore it.
 The provider suppresses EF's `CosmosEventId.SyncNotSupported` diagnostic so the
 `IDataSource` synchronous surface and save-on-dispose behavior continue to work. Synchronous
 calls block; prefer the async CRUD/query methods in request-oriented workloads. The provider's
-async methods (generic and the non-generic ones `Gears.Data.Api` uses) are async end to end:
+async methods (generic and the non-generic ones the REST API uses) are async end to end:
 they save with `SaveChangesAsync` before the data source is disposed, which the tests check with
 the sync diagnostic turned back into an error.
 
@@ -116,4 +116,4 @@ packages are MIT-licensed. See `THIRD-PARTY-NOTICES.md` for the pinned direct de
 
 ## License
 
-The Gears.Data Cosmos adapter is MPL-2.0 licensed. Dependencies retain their own licenses.
+The Gears.Framework Cosmos adapter is MPL-2.0 licensed. Dependencies retain their own licenses.
